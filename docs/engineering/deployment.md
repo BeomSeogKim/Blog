@@ -34,6 +34,22 @@ remains a fallback if Cloudflare Pages becomes inconvenient.
 - Set `PUBLIC_SITE_URL` in Cloudflare Pages before public launch so canonical
   URLs, RSS, robots, and sitemap output use the deployed URL.
 
+## CI Gate
+
+GitHub Actions runs the static quality gate on pushes to `main` and pull
+requests:
+
+- `pnpm install --frozen-lockfile`
+- `pnpm run check:site-url`
+- `pnpm check`
+- `pnpm build`
+
+The workflow reads a GitHub repository variable named `PUBLIC_SITE_URL` when it
+is available. Until the production URL is decided, CI falls back to
+`https://example.com` so generic build checks do not emit localhost SEO
+artifacts. Before public launch, set the real `PUBLIC_SITE_URL` in both
+Cloudflare Pages and GitHub repository variables.
+
 ## Future Cloudflare Features
 
 Cloudflare Pages Functions, Workers, KV, D1, R2, and server-side Astro adapters

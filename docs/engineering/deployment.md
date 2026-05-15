@@ -27,12 +27,36 @@ remains a fallback if Cloudflare Pages becomes inconvenient.
 
 - Build Astro to static output.
 - Install dependencies with `pnpm install --frozen-lockfile`.
-- Use `pnpm build` as the build command.
+- Use Node.js `22.16.0`, recorded in `.node-version`.
+- Use pnpm, pinned through `packageManager` in `package.json`.
+- Use `pnpm run build:public` as the Cloudflare Pages build command.
 - Publish `dist/` as the output directory.
 - Do not add an SSR adapter for V1.
 - Keep all content and configuration reproducible from repository files.
 - Set `PUBLIC_SITE_URL` in Cloudflare Pages before public launch so canonical
   URLs, RSS, robots, and sitemap output use the deployed URL.
+
+## Cloudflare Pages Settings
+
+Use these settings when creating the Pages project:
+
+- Project type: Pages connected to Git.
+- Git repository: the GitHub repository configured as this repo's `origin`.
+- Production branch: `main`.
+- Root directory: repository root.
+- Build command: `pnpm run build:public`.
+- Build output directory: `dist`.
+- Environment variables:
+  - `PUBLIC_SITE_URL`: the production origin, for example
+    `https://tommy-log.pages.dev` or a future custom domain.
+  - `NODE_VERSION`: `22.16.0` if the dashboard does not pick up
+    `.node-version`.
+
+Set the same `PUBLIC_SITE_URL` value as a GitHub repository variable so CI and
+Cloudflare Pages validate against the same public origin.
+
+The repository currently needs a GitHub `origin` remote before the Pages project
+can be connected through the Cloudflare dashboard.
 
 ## CI Gate
 
@@ -42,7 +66,7 @@ requests:
 - `pnpm install --frozen-lockfile`
 - `pnpm run check:site-url`
 - `pnpm check`
-- `pnpm build`
+- `pnpm run build:public`
 
 The workflow reads a GitHub repository variable named `PUBLIC_SITE_URL` when it
 is available. Until the production URL is decided, CI falls back to

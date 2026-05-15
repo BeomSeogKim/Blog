@@ -13,9 +13,9 @@ const { projects } = Astro.props;
   {
     projects.map((project) => (
       <article class="list-item">
-        <p class="eyebrow">{project.data.period ?? "Project"}</p>
+        <p class="list-meta">{project.data.period ?? "Project"}</p>
         <h2><a href={getProjectPath(project.data.slug)}>{project.data.title}</a></h2>
-        <p>{project.data.description}</p>
+        <p class="list-description">{project.data.description}</p>
         <ul class="tag-list" aria-label={`${project.data.title} 태그`}>
           {project.data.tags.map((tag) => <li>{tag}</li>)}
         </ul>

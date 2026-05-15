@@ -28,7 +28,10 @@ const {
 <BaseLayout title={title} description={description} canonicalPath={canonicalPath} ogImage={ogImage}>
   <article class="article">
     <header class="article-header">
-      <p class="eyebrow">{publishedDate ? `${formatDate(publishedDate)} · ${getReadingTime(body)}` : "Project"}</p>
+      <div class="article-meta">
+        <p class="eyebrow">{publishedDate ? "Article" : "Project"}</p>
+        <p>{publishedDate ? `${formatDate(publishedDate)} · ${getReadingTime(body)}` : "Selected work"}</p>
+      </div>
       <h1>{title}</h1>
       <p class="lead">{description}</p>
       {

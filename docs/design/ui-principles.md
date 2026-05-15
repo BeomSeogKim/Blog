@@ -11,6 +11,12 @@ The blog should feel clean, credible, and reading-first.
 - Use cards only for repeated post/project items.
 - Keep article pages centered and comfortable to read.
 - Make code blocks readable on desktop and mobile.
+- Use an editorial tech tone: neutral paper background, deep ink text, cool
+  gray supporting text, and muted teal-blue accents.
+- Avoid beige-heavy, overly playful, or single-hue palettes. Accent color should
+  clarify hierarchy rather than decorate the page.
+- Keep visual polish in typography, spacing, borders, metadata treatment, and
+  interaction states before introducing images or larger design systems.
 
 ## Expected Pages
 

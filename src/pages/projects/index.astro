@@ -1,0 +1,16 @@
+---
+import ProjectList from "../../components/ProjectList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedProjects } from "../../lib/content";
+
+const projects = await getPublishedProjects();
+---
+
+<BaseLayout title="Projects" description="선택한 프로젝트와 기술적 의사결정을 정리한 포트폴리오입니다." canonicalPath="/projects/">
+  <section class="page-heading">
+    <p class="eyebrow">Projects</p>
+    <h1>프로젝트</h1>
+    <p>결과물보다 문제 정의, 제약, 구현 판단, 배운 점이 드러나는 기록을 우선합니다.</p>
+  </section>
+  <ProjectList projects={projects} />
+</BaseLayout>

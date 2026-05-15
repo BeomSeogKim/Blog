@@ -13,6 +13,7 @@ and static output deployed to Cloudflare Pages.
 - Content: repository-local Markdown or MDX files managed through Astro content
   collections.
 - Language: TypeScript for application code and content schemas.
+- Package manager: pnpm.
 - Styling: plain CSS with CSS variables and small reusable primitives before any
   larger styling framework is introduced.
 - Interactivity: Astro islands only when needed; React may be added later for a
@@ -38,8 +39,8 @@ and static output deployed to Cloudflare Pages.
 
 ```txt
 src/
+  content.config.ts
   content/
-    config.ts
     posts/
     projects/
   pages/

@@ -1,0 +1,16 @@
+---
+import PostList from "../../components/PostList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedPosts } from "../../lib/content";
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title="Blog" description="실무 기반 개발 글과 구현 기록을 모아둔 글 목록입니다." canonicalPath="/blog/">
+  <section class="page-heading">
+    <p class="eyebrow">Blog</p>
+    <h1>개발 글</h1>
+    <p>구현 과정, 디버깅 기록, 기술 선택의 이유를 오래 읽히는 형태로 정리합니다.</p>
+  </section>
+  <PostList posts={posts} />
+</BaseLayout>

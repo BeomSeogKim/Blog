@@ -1,0 +1,51 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { formatDate, getReadingTime } from "../lib/content";
+
+interface Props {
+  title: string;
+  description: string;
+  publishedDate?: Date;
+  updatedDate?: Date;
+  tags?: string[];
+  body?: string;
+  canonicalPath: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description,
+  publishedDate,
+  updatedDate,
+  tags = [],
+  body = "",
+  canonicalPath,
+  ogImage,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath} ogImage={ogImage}>
+  <article class="article">
+    <header class="article-header">
+      <p class="eyebrow">{publishedDate ? `${formatDate(publishedDate)} · ${getReadingTime(body)}` : "Project"}</p>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      {
+        updatedDate && (
+          <p class="muted">마지막 업데이트: {formatDate(updatedDate)}</p>
+        )
+      }
+      {
+        tags.length > 0 && (
+          <ul class="tag-list" aria-label="태그">
+            {tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        )
+      }
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

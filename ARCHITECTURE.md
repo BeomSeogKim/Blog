@@ -61,7 +61,7 @@ obvious from the route file or a small shared content helper.
 Keep the implementation easy for Codex to read:
 
 ```txt
-src/content -> src/lib content helpers -> src/pages -> src/layouts -> src/components -> src/styles
+src/content -> src/content.config.ts -> src/lib content helpers -> src/pages -> src/layouts -> src/components -> src/styles
 ```
 
 Expected boundaries:

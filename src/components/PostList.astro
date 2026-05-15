@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate, getPostPath, getReadingTime } from "../lib/content";
+
+interface Props {
+  posts: CollectionEntry<"posts">[];
+}
+
+const { posts } = Astro.props;
+---
+
+<div class="item-list">
+  {
+    posts.map((post) => (
+      <article class="list-item">
+        <p class="eyebrow">{formatDate(post.data.publishedDate)} · {getReadingTime(post.body ?? "")}</p>
+        <h2><a href={getPostPath(post.data.slug)}>{post.data.title}</a></h2>
+        <p>{post.data.description}</p>
+        <ul class="tag-list" aria-label={`${post.data.title} 태그`}>
+          {post.data.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      </article>
+    ))
+  }
+</div>

@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getProjectPath } from "../lib/content";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+
+const { projects } = Astro.props;
+---
+
+<div class="item-list">
+  {
+    projects.map((project) => (
+      <article class="list-item">
+        <p class="eyebrow">{project.data.period ?? "Project"}</p>
+        <h2><a href={getProjectPath(project.data.slug)}>{project.data.title}</a></h2>
+        <p>{project.data.description}</p>
+        <ul class="tag-list" aria-label={`${project.data.title} 태그`}>
+          {project.data.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      </article>
+    ))
+  }
+</div>

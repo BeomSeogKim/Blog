@@ -26,11 +26,13 @@ remains a fallback if Cloudflare Pages becomes inconvenient.
 ## Build Model
 
 - Build Astro to static output.
+- Install dependencies with `pnpm install --frozen-lockfile`.
+- Use `pnpm build` as the build command.
+- Publish `dist/` as the output directory.
 - Do not add an SSR adapter for V1.
-- Publish the generated output directory from Cloudflare Pages.
 - Keep all content and configuration reproducible from repository files.
-- Add deployment-specific environment variables only when there is a documented
-  static-build need.
+- Set `PUBLIC_SITE_URL` in Cloudflare Pages before public launch so canonical
+  URLs, RSS, robots, and sitemap output use the deployed URL.
 
 ## Future Cloudflare Features
 

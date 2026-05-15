@@ -1,0 +1,27 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings?: MarkdownHeading[];
+}
+
+const tocHeadings = (Astro.props.headings ?? []).filter(
+  (heading) => heading.depth === 2 || heading.depth === 3,
+);
+const shouldRender = tocHeadings.length >= 2;
+---
+
+{
+  shouldRender && (
+    <aside class="article-toc" aria-label="글 목차">
+      <p class="article-toc-title">목차</p>
+      <ol>
+        {tocHeadings.map((heading) => (
+          <li class:list={[heading.depth === 3 && "is-nested"]}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  )
+}

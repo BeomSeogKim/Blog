@@ -1,4 +1,6 @@
 ---
+import type { MarkdownHeading } from "astro";
+import ArticleToc from "../components/ArticleToc.astro";
 import BaseLayout from "./BaseLayout.astro";
 import { formatDate, getReadingTime } from "../lib/content";
 
@@ -9,6 +11,7 @@ interface Props {
   updatedDate?: Date;
   tags?: string[];
   body?: string;
+  headings?: MarkdownHeading[];
   canonicalPath: string;
   ogImage?: string;
 }
@@ -20,35 +23,61 @@ const {
   updatedDate,
   tags = [],
   body = "",
+  headings = [],
   canonicalPath,
   ogImage,
 } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} canonicalPath={canonicalPath} ogImage={ogImage}>
-  <article class="article">
-    <header class="article-header">
-      <div class="article-meta">
-        <p class="eyebrow">{publishedDate ? "Article" : "Project"}</p>
-        <p>{publishedDate ? `${formatDate(publishedDate)} · ${getReadingTime(body)}` : "Selected work"}</p>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <div class="article-shell">
+    <article class="article">
+      <header class="article-header">
+        <div class="article-meta">
+          <p class="eyebrow">{publishedDate ? "Article" : "Project"}</p>
+          <p>{publishedDate ? `${formatDate(publishedDate)} · ${getReadingTime(body)}` : "Selected work"}</p>
+        </div>
+        <h1>{title}</h1>
+        <p class="lead">{description}</p>
+        {
+          updatedDate && (
+            <p class="muted">마지막 업데이트: {formatDate(updatedDate)}</p>
+          )
+        }
+        {
+          tags.length > 0 && (
+            <ul class="tag-list" aria-label="태그">
+              {tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          )
+        }
+      </header>
+      <div class="prose">
+        <slot />
       </div>
-      <h1>{title}</h1>
-      <p class="lead">{description}</p>
-      {
-        updatedDate && (
-          <p class="muted">마지막 업데이트: {formatDate(updatedDate)}</p>
-        )
-      }
-      {
-        tags.length > 0 && (
-          <ul class="tag-list" aria-label="태그">
-            {tags.map((tag) => <li>{tag}</li>)}
-          </ul>
-        )
-      }
-    </header>
-    <div class="prose">
-      <slot />
-    </div>
-  </article>
+    </article>
+    <ArticleToc headings={headings} />
+  </div>
+  <script is:inline>
+    const root = document.documentElement;
+    const article = document.querySelector(".article");
+
+    const updateReadingProgress = () => {
+      if (!article) return;
+
+      const rect = article.getBoundingClientRect();
+      const start = window.scrollY + rect.top;
+      const end = start + rect.height - window.innerHeight;
+      const progress = end <= start ? 1 : (window.scrollY - start) / (end - start);
+      const bounded = Math.min(1, Math.max(0, progress));
+
+      root.style.setProperty("--reading-progress", String(bounded));
+    };
+
+    updateReadingProgress();
+    window.addEventListener("scroll", updateReadingProgress, { passive: true });
+    window.addEventListener("resize", updateReadingProgress);
+    window.setInterval(updateReadingProgress, 250);
+  </script>
 </BaseLayout>

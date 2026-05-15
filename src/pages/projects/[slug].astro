@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
 ---
 
 <ArticleLayout
@@ -21,6 +21,7 @@ const { Content } = await render(project);
   description={project.data.description}
   tags={project.data.tags}
   body={project.body}
+  headings={headings}
   canonicalPath={getProjectPath(project.data.slug)}
   ogImage={project.data.ogImage}
 >

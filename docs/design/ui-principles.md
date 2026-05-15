@@ -17,6 +17,10 @@ The blog should feel clean, credible, and reading-first.
   clarify hierarchy rather than decorate the page.
 - Keep visual polish in typography, spacing, borders, metadata treatment, and
   interaction states before introducing images or larger design systems.
+- For long-form articles, prioritize reading aids over decoration: use a quiet
+  table of contents and thin reading progress only when they clarify structure.
+- Keep decorative backgrounds away from article bodies. Article pages should
+  rely on whitespace, line length, heading rhythm, and subtle rules.
 
 ## Expected Pages
 
